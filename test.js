@@ -94,8 +94,23 @@ console.log('\n--- 8. Testing New Dropdowns, Clean Hero & Sections ---');
 assert(!html.includes('floating-hud-badge'), 'Removed bb.labs HUD badge from robot image');
 assert(!html.includes('XR-ROBOTORIAL // MECH BENCH'), 'Removed XR-ROBOTORIAL from below robot image');
 assert(!html.includes('data-filter="style"'), 'Removed style/technologies/overview pills');
+assert(!html.includes('LIVE ROBOTICS WORKSHOP'), 'Removed LIVE ROBOTICS WORKSHOP badge from front hero image');
 assert(html.includes('id="bbit"'), 'Contains Budge Budge Institute of Technology (BBIT) section');
+assert(html.includes('OFFICIAL CAMPUS COLLABORATION • NISCHINTAPUR, BUDGE BUDGE'), 'BBIT has official campus collaboration badge');
+assert(
+  html.includes('In collaboration with Budge Budge Institute of Technology (BBIT), Robotorial Club—the robotics arm of Bengal Bits—brings hands-on hardware engineering, student mentoring, and live prototype trials directly to college students.'),
+  'BBIT has exact college collaboration description'
+);
+assert(!html.includes('Visit BBIT Lab'), 'Removed "Visit BBIT Lab"');
+assert(!html.includes('Join BBIT Robotorial Workshop'), 'Removed "Join BBIT Robotorial Workshop"');
+assert(!html.includes('BBIT Innovation &amp; Robotics Center'), 'Removed "BBIT Innovation & Robotics Center" from image');
 assert(html.includes('id="school-outreach"'), 'Contains School Outreach & NGOs section');
+assert(html.includes('CLASSES 3–8 STEM COLLABORATION'), 'School outreach has Classes 3-8 STEM collaboration pill');
+assert(html.includes('Classes 3–8'), 'School outreach mentions Classes 3-8');
+
+const outreachSectionMatch = html.match(/<section id="school-outreach"[\s\S]*?<\/section>/);
+assert(outreachSectionMatch && !outreachSectionMatch[0].includes('Robotorial'), 'School outreach contains only Bengal Bits, no Robotorial');
+
 assert(html.includes('nav-dropdown') && html.includes('Budge Budge Institute of Technology'), 'Navbar contains BBIT in Robotorial Club dropdown');
 assert(html.includes('nav-dropdown') && html.includes('School Outreach &amp; NGOs'), 'Navbar contains School Outreach in Workshops dropdown');
 assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8') && html.includes('target="_blank"'), 'Join Workshop opens Google Form in new tab');
