@@ -217,6 +217,14 @@ function initShowcaseToggle() {
       filterPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
 
+      const filter = pill.getAttribute('data-filter');
+      if (filter === 'workshops') {
+        const workshopsEl = document.getElementById('workshops') || document.getElementById('curriculum');
+        if (workshopsEl) {
+          workshopsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
       if (heroRobotImg) {
         heroRobotImg.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
         heroRobotImg.style.transform = 'scale(0.96)';
