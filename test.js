@@ -96,6 +96,8 @@ assert(!html.includes('XR-ROBOTORIAL // MECH BENCH'), 'Removed XR-ROBOTORIAL fro
 assert(!html.includes('data-filter="style"'), 'Removed style/technologies/overview pills');
 assert(!html.includes('LIVE ROBOTICS WORKSHOP'), 'Removed LIVE ROBOTICS WORKSHOP badge from front hero image');
 assert(html.includes('id="bbit"'), 'Contains Budge Budge Institute of Technology (BBIT) section');
+assert(fs.existsSync(path.join(ROOT_DIR, 'assets/bbit-campus.jpg')), 'assets/bbit-campus.jpg exists on disk');
+assert(html.includes('assets/bbit-campus.jpg'), 'BBIT section includes authentic campus photo (assets/bbit-campus.jpg)');
 assert(html.includes('OFFICIAL CAMPUS COLLABORATION • NISCHINTAPUR, BUDGE BUDGE'), 'BBIT has official campus collaboration badge');
 assert(
   html.includes('In collaboration with Budge Budge Institute of Technology (BBIT), Robotorial Club—the robotics arm of Bengal Bits—brings hands-on hardware engineering, student mentoring, and live prototype trials directly to college students.'),
