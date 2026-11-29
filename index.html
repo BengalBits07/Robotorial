@@ -90,19 +90,64 @@
       </a>
 
       <!-- Strictly Defined Main Navigation Links -->
-      <nav class="hidden md:flex items-center gap-3 lg:gap-5" aria-label="Main Navigation">
+      <nav class="hidden md:flex items-center gap-2 lg:gap-4" aria-label="Main Navigation">
         <!-- 1. Home -->
         <a href="#hero" class="nav-item-link">Home</a>
 
-        <!-- 2. Robotorial (Core Hub for Robotics and Automation Club of Bengal Bits) -->
-        <a href="#robotorial-hub" class="nav-robotorial-highlight group" aria-label="Robotorial - Core Robotics and Automation Club of Bengal Bits">
-          <span class="robotorial-pulse-node" aria-hidden="true"></span>
-          <span>Robotorial</span>
-          <span class="robotorial-club-pill">CLUB</span>
-        </a>
+        <!-- 2. Robotorial Club (with Dropdown: Budge Budge Institute of Technology) -->
+        <div class="nav-dropdown group">
+          <a href="#robotorial-hub" class="nav-robotorial-highlight flex items-center gap-1.5" aria-label="Robotorial Club of Bengal Bits">
+            <span class="robotorial-pulse-node" aria-hidden="true"></span>
+            <span>Robotorial Club</span>
+            <span class="robotorial-club-pill">CLUB</span>
+            <svg class="w-3.5 h-3.5 ml-0.5 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="#robotorial-hub" class="nav-dropdown-item">
+              <span class="nav-dropdown-title">
+                <span>Robotorial Club Hub</span>
+                <span class="text-[10px] text-brandOrange font-bold">CORE</span>
+              </span>
+              <span class="nav-dropdown-desc">Robotics and automation club of Bengal Bits</span>
+            </a>
+            <a href="#bbit" class="nav-dropdown-item">
+              <span class="nav-dropdown-title text-brandOrange font-bold">
+                <span>Budge Budge Institute of Technology</span>
+                <span class="text-xs">↗</span>
+              </span>
+              <span class="nav-dropdown-desc">Host campus, innovation labs &amp; testing arena</span>
+            </a>
+          </div>
+        </div>
 
-        <!-- 3. Workshops -->
-        <a href="#workshops" class="nav-item-link">Workshops</a>
+        <!-- 3. Workshops (with Dropdown: Join a Workshop, School Outreach / NGOs) -->
+        <div class="nav-dropdown group">
+          <a href="#workshops" class="nav-item-link flex items-center gap-1.5" aria-label="Workshops and Outreach">
+            <span>Workshops</span>
+            <svg class="w-3.5 h-3.5 text-gray-500 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="#workshops" class="nav-dropdown-item">
+              <span class="nav-dropdown-title">
+                <span>Workshops &amp; Curriculum</span>
+              </span>
+              <span class="nav-dropdown-desc">4 Accredited robotics engineering levels</span>
+            </a>
+            <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="nav-dropdown-item">
+              <span class="nav-dropdown-title text-brandOrange font-bold">
+                <span>Join a Workshop</span>
+                <span class="text-xs">↗</span>
+              </span>
+              <span class="nav-dropdown-desc">Apply via Google Form in new tab</span>
+            </a>
+            <a href="#school-outreach" class="nav-dropdown-item">
+              <span class="nav-dropdown-title">
+                <span>School Outreach &amp; NGOs</span>
+              </span>
+              <span class="nav-dropdown-desc">Youth STEM education &amp; non-profit camps</span>
+            </a>
+          </div>
+        </div>
 
         <!-- 4. Projects -->
         <a href="#projects" class="nav-item-link">Projects</a>
@@ -114,15 +159,9 @@
       <!-- Right Action Controls -->
       <div class="flex items-center gap-3">
         <!-- Live Query Link (Direct from Live Site) -->
-        <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-gray-700 px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-black transition-colors shadow-xs">
+        <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-800 px-4 py-2 rounded-full border border-gray-300 bg-white hover:border-black hover:text-brandOrange transition-all shadow-xs">
           <span>ASK A QUERY</span>
-          <span>↗</span>
-        </a>
-
-        <!-- Join Workshop Pill CTA -->
-        <a href="#workshops" class="btn-orange-pill text-xs shadow-sm flex items-center gap-1.5" aria-label="Join a Workshop">
-          <span>JOIN WORKSHOP</span>
-          <span class="text-white text-xs">→</span>
+          <span class="text-brandOrange">↗</span>
         </a>
 
         <!-- Mobile Menu Toggle Button -->
@@ -146,26 +185,46 @@
           <div class="text-[10px] font-mono font-bold text-gray-400 uppercase mb-4">
             A Robotics and Automation Initiative
           </div>
-          <nav class="flex flex-col gap-3 font-display font-bold text-gray-800">
-            <a href="#hero" class="mobile-link hover:text-brandOrange py-2 text-base">Home</a>
+          <nav class="flex flex-col gap-2 font-display font-bold text-gray-800">
+            <a href="#hero" class="mobile-link hover:text-brandOrange py-1.5 text-base">Home</a>
             
-            <a href="#robotorial-hub" class="mobile-link flex items-center justify-between p-3 rounded-2xl bg-orange-50 border border-brandOrange text-brandOrange">
-              <span class="flex items-center gap-2">
-                <span class="robotorial-pulse-node"></span>
-                <span>Robotorial Club</span>
-              </span>
-              <span class="robotorial-club-pill">CORE</span>
-            </a>
+            <!-- Robotorial Club Group -->
+            <div class="p-3 rounded-2xl bg-orange-50 border border-brandOrange/40 space-y-1.5">
+              <a href="#robotorial-hub" class="mobile-link flex items-center justify-between text-brandOrange text-base font-bold">
+                <span class="flex items-center gap-2">
+                  <span class="robotorial-pulse-node"></span>
+                  <span>Robotorial Club</span>
+                </span>
+                <span class="robotorial-club-pill">CORE</span>
+              </a>
+              <a href="#bbit" class="mobile-link block pl-4 text-xs font-mono font-semibold text-gray-700 hover:text-brandOrange">
+                ↳ Budge Budge Institute of Technology
+              </a>
+            </div>
 
-            <a href="#projects" class="mobile-link hover:text-brandOrange py-2 text-base">Projects</a>
-            <a href="#workshops" class="mobile-link hover:text-brandOrange py-2 text-base">Workshops</a>
-            <a href="#team" class="mobile-link hover:text-brandOrange py-2 text-base">Mentors</a>
-            <a href="#contact" class="mobile-link hover:text-brandOrange py-2 text-base">Contact</a>
+            <!-- Workshops Group -->
+            <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200 space-y-1.5">
+              <a href="#workshops" class="mobile-link block text-brandDark text-base font-bold hover:text-brandOrange">
+                Workshops
+              </a>
+              <div class="pl-4 space-y-1 font-mono text-xs">
+                <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="block font-bold text-brandOrange hover:underline">
+                  ↳ Join a Workshop (Google Form ↗)
+                </a>
+                <a href="#school-outreach" class="mobile-link block text-gray-600 hover:text-brandOrange">
+                  ↳ School Outreach &amp; NGOs
+                </a>
+              </div>
+            </div>
+
+            <a href="#projects" class="mobile-link hover:text-brandOrange py-1.5 text-base">Projects</a>
+            <a href="#team" class="mobile-link hover:text-brandOrange py-1.5 text-base">Mentors</a>
+            <a href="#contact" class="mobile-link hover:text-brandOrange py-1.5 text-base">Contact</a>
           </nav>
         </div>
         <div class="pt-6 border-t border-gray-200 flex flex-col gap-2.5">
           <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-slanted-pill text-xs justify-center">ASK A QUERY ↗</a>
-          <a href="#workshops" class="btn-orange-pill w-full justify-center">JOIN A WORKSHOP</a>
+          <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-orange-pill w-full justify-center">JOIN A WORKSHOP ↗</a>
         </div>
       </div>
     </div>
@@ -178,44 +237,16 @@
 
     <div id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
-      <!-- LEFT COLUMN: bb.labs Hero Robot Showcase Card (Span 6) -->
+      <!-- LEFT COLUMN: Hero Robot Showcase Card (Span 6) -->
       <div class="lg:col-span-6 flex flex-col justify-between reveal-on-scroll">
         
-        <div class="showcase-surface flex-1 p-6 relative border border-[#E5E7EB] shadow-sm rounded-[24px] overflow-hidden flex flex-col justify-between min-h-[420px] bg-gradient-to-b from-[#FAFAFA] via-[#F4F4F6] to-[#E9EAED]">
-          
-          <!-- Floating Top HUD Badge: `:: bb.labs` -->
-          <div class="floating-hud-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="text-brandOrange"><circle cx="4" cy="4" r="2.5"/><circle cx="12" cy="4" r="2.5"/><circle cx="4" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>
-            <span>bb.labs • robotorial</span>
-          </div>
-
+        <div class="showcase-surface flex-1 p-6 sm:p-8 relative border border-[#E5E7EB] shadow-sm rounded-[24px] overflow-hidden flex items-center justify-center min-h-[440px] bg-gradient-to-b from-[#FAFAFA] via-[#F4F4F6] to-[#E9EAED]">
           <!-- Hero Robot Image Provided by User -->
           <div class="w-full flex-1 flex items-center justify-center py-4 px-2 relative z-10 mech-float-1">
             <img src="assets/hero-robot.png?v=3" 
                  alt="Robotorial Autonomous Mech Robot Prototype" 
-                 class="w-full max-h-[400px] sm:max-h-[440px] object-contain transition-transform duration-500 hover:scale-105 filter drop-shadow-2xl cursor-pointer">
+                 class="w-full max-h-[440px] sm:max-h-[480px] object-contain transition-transform duration-500 hover:scale-105 filter drop-shadow-2xl cursor-pointer">
           </div>
-
-          <!-- Floating Bottom Tech Indicators -->
-          <div class="w-full flex items-center justify-between pt-2 relative z-10 border-t border-gray-200/60">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span>
-              <span class="font-mono text-[10px] text-gray-600 font-bold tracking-wider uppercase">
-                XR-ROBOTORIAL // MECH BENCH
-              </span>
-            </div>
-            <span class="font-mono text-[10px] text-brandOrange font-bold bg-white px-2.5 py-0.5 rounded-full border border-gray-200 shadow-2xs">
-              AUTONOMOUS AI
-            </span>
-          </div>
-        </div>
-
-        <!-- Pill Selector Row directly under Showcase Card -->
-        <div class="flex items-center gap-2.5 mt-4 overflow-x-auto pb-1" role="tablist" aria-label="Showcase feature views">
-          <button class="filter-tag-pill active" data-filter="style" role="tab" aria-selected="true">Style</button>
-          <button class="filter-tag-pill" data-filter="workshops" role="tab" aria-selected="false">Workshops</button>
-          <button class="filter-tag-pill" data-filter="technologies" role="tab" aria-selected="false">Technologies</button>
-          <button class="filter-tag-pill" data-filter="overview" role="tab" aria-selected="false">Overview</button>
         </div>
 
       </div>
@@ -255,7 +286,7 @@
               <span>Go to catalog ////</span>
             </a>
 
-            <a href="#workshops" class="btn-black-pill">
+            <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-black-pill">
               <span>Join Club</span>
             </a>
           </div>
@@ -282,7 +313,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
 
-            <a href="#workshops" class="btn-circle-action orange-arrow" aria-label="Explore upcoming cohorts">
+            <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-circle-action orange-arrow" aria-label="Join Workshop or Club via Google Form">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
           </div>
@@ -388,6 +419,85 @@
 
         </div>
       </div>
+
+      <!-- ========================================================================
+           BUDGE BUDGE INSTITUTE OF TECHNOLOGY (BBIT) - CAMPUS INNOVATION HUB
+           Official Partnership & Robotics Lab of Bengal Bits / Robotorial Club
+           ======================================================================== -->
+      <section id="bbit" class="pt-8" aria-labelledby="bbitHeading">
+        <div class="bento-card p-6 sm:p-8 lg:p-10 reveal-on-scroll">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-200">
+            <div>
+              <span class="font-mono text-xs font-bold text-brandOrange uppercase">// CAMPUS ROBOTICS INCUBATION HUB</span>
+              <h2 id="bbitHeading" class="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-brandDark mt-1">
+                Budge Budge Institute of Technology (BBIT)
+              </h2>
+            </div>
+            <span class="font-mono text-xs font-bold text-gray-500 bg-gray-100 border border-gray-200 px-3 py-1 rounded-full mt-2 sm:mt-0">
+              NISCHINTAPUR • BUDGE BUDGE
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- BBIT Left Info -->
+            <div class="lg:col-span-7 space-y-5">
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                <strong>Budge Budge Institute of Technology (BBIT)</strong> serves as the premier academic campus where <strong>Robotorial Club</strong>, the robotics arm of <strong>Bengal Bits</strong>, conducts intensive hardware engineering, student mentoring, and prototype trials.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                  <div class="w-8 h-8 rounded-lg bg-orange-100 text-brandOrange flex items-center justify-center font-bold text-sm mb-3">
+                    ⚙️
+                  </div>
+                  <h4 class="font-display font-bold text-sm text-brandDark mb-1">Advanced Hardware Labs</h4>
+                  <p class="text-xs text-gray-600 leading-relaxed">
+                    Equipped with Arduino, ESP32, sensor suites, motor driver rigs, and diagnostic stations for real embedded development.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                  <div class="w-8 h-8 rounded-lg bg-orange-100 text-brandOrange flex items-center justify-center font-bold text-sm mb-3">
+                    🚗
+                  </div>
+                  <h4 class="font-display font-bold text-sm text-brandDark mb-1">Autonomous Testing Arena</h4>
+                  <p class="text-xs text-gray-600 leading-relaxed">
+                    Dedicated test floor for calibration and trials of Obstacle Avoidance Cars, Human Following Rovers, and smart IoT systems.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-orange-pill text-xs flex items-center gap-1.5">
+                  <span>Join BBIT Robotorial Workshop</span>
+                  <span>↗</span>
+                </a>
+                <a href="#contact" class="btn-black-pill text-xs">
+                  <span>Visit BBIT Lab</span>
+                  <span>↓</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- BBIT Right Image & Highlights -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group">
+                <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1768674124/img2_lrkvp6.jpg" 
+                     alt="Budge Budge Institute of Technology (BBIT) Robotics Session - Bengal Bits" 
+                     class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                  <div class="font-mono text-[10px] text-brandOrange font-bold uppercase mb-0.5">CAMPUS LAB SNAPSHOT</div>
+                  <div class="font-display font-bold text-base text-white">BBIT Innovation &amp; Robotics Center</div>
+                  <div class="font-mono text-[11px] text-gray-300 mt-1">Nischintapur, Budge Budge, Kolkata - 700 137</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
 
       <!-- ========================================================================
            FROM OUR GALLERY (Directly Sourced from bengalbits.com #our-gallery)
@@ -597,6 +707,85 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCHOOL OUTREACH & NGOS INITIATIVE
+         STEM education, school robotics workshops, and non-profit community programs
+         ======================================================================== -->
+    <section id="school-outreach" class="pt-8" aria-labelledby="outreachHeading">
+      <div class="bento-card p-6 sm:p-8 lg:p-10 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-200">
+          <div>
+            <span class="font-mono text-xs font-bold text-brandOrange uppercase">// COMMUNITY &amp; YOUTH EMPOWERMENT</span>
+            <h2 id="outreachHeading" class="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-brandDark mt-1">
+              School Outreach &amp; NGO Programs
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold text-brandOrange bg-orange-50 border border-orange-200 px-3 py-1 rounded-full mt-2 sm:mt-0">
+            STEM FOR EVERY STUDENT
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Outreach Left Image Card -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group">
+              <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1780759568/SummerCamp_xr2uww.jpg" 
+                   alt="School Outreach and Robotics Summer Camp - Bengal Bits" 
+                   class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <div class="font-mono text-[10px] text-brandOrange font-bold uppercase mb-0.5">YOUTH STEM INITIATIVE</div>
+                <div class="font-display font-bold text-base text-white">Robotics Camps &amp; School Workshops</div>
+                <div class="font-mono text-[11px] text-gray-300 mt-1">Empowering the Next Generation of Creators</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outreach Right Content -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+              Bengal Bits and Robotorial are committed to demystifying robotics, embedded systems, and technology for school students and grassroots communities. Through our <strong>School Outreach and NGO partnerships</strong>, we bring practical hardware, basic electronics, and algorithmic thinking to learners of all backgrounds.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                <div class="w-8 h-8 rounded-lg bg-orange-100 text-brandOrange flex items-center justify-center font-bold text-sm mb-3">
+                  🎒
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark mb-1">School STEM Labs &amp; Bootcamps</h4>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                  Interactive single-day or weekly hands-on sessions for Classes 6–12. Students build buzzer alarms, fire alert sensors, and light-following cars.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                <div class="w-8 h-8 rounded-lg bg-orange-100 text-brandOrange flex items-center justify-center font-bold text-sm mb-3">
+                  🤝
+                </div>
+                <h4 class="font-display font-bold text-sm text-brandDark mb-1">NGO &amp; Community Partnerships</h4>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                  Subsidized training programs, donated maker kits, and mentor visits organized in partnership with non-profit educational foundations.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" target="_blank" rel="noopener noreferrer" class="btn-orange-pill text-xs flex items-center gap-1.5">
+                <span>Request School / NGO Partnership</span>
+                <span>↗</span>
+              </a>
+              <a href="#contact" class="btn-black-pill text-xs">
+                <span>Talk to Outreach Coordinator</span>
+                <span>↓</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 

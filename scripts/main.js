@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAmbientCanvas();
   initScrollReveal();
   initNavbarScroll();
+  initNavDropdowns();
   initShowcaseToggle();
   initModelSpecSwitcher();
   initTelemetryGauge();
@@ -201,6 +202,35 @@ function initNavbarScroll() {
   );
 
   sections.forEach((sec) => spyObserver.observe(sec));
+}
+
+/* ==========================================================================
+   3b. Interactive Navbar Dropdowns (Hover, Focus & Touch Friendly)
+   ========================================================================== */
+function initNavDropdowns() {
+  const dropdowns = document.querySelectorAll('.nav-dropdown');
+  if (!dropdowns.length) return;
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('a, button');
+    if (!trigger) return;
+
+    trigger.addEventListener('focus', () => {
+      dd.classList.add('is-open');
+    });
+
+    dd.addEventListener('mouseleave', () => {
+      dd.classList.remove('is-open');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    dropdowns.forEach((dd) => {
+      if (!dd.contains(e.target)) {
+        dd.classList.remove('is-open');
+      }
+    });
+  });
 }
 
 /* ==========================================================================

@@ -85,7 +85,17 @@ assert(html.includes('img2_lrkvp6.jpg'), 'Contains real classroom gallery photo 
 
 console.log('\n--- 7. Testing bb.labs Hero Robot Image ---');
 assert(fs.existsSync(path.join(ROOT_DIR, 'assets/hero-robot.png')), 'assets/hero-robot.png exists');
-assert(html.includes('assets/hero-robot.png'), 'bb.labs card uses given hero-robot.png');
+assert(html.includes('assets/hero-robot.png'), 'card uses given hero-robot.png');
+
+console.log('\n--- 8. Testing New Dropdowns, Clean Hero & Sections ---');
+assert(!html.includes('floating-hud-badge'), 'Removed bb.labs HUD badge from robot image');
+assert(!html.includes('XR-ROBOTORIAL // MECH BENCH'), 'Removed XR-ROBOTORIAL from below robot image');
+assert(!html.includes('data-filter="style"'), 'Removed style/technologies/overview pills');
+assert(html.includes('id="bbit"'), 'Contains Budge Budge Institute of Technology (BBIT) section');
+assert(html.includes('id="school-outreach"'), 'Contains School Outreach & NGOs section');
+assert(html.includes('nav-dropdown') && html.includes('Budge Budge Institute of Technology'), 'Navbar contains BBIT in Robotorial Club dropdown');
+assert(html.includes('nav-dropdown') && html.includes('School Outreach &amp; NGOs'), 'Navbar contains School Outreach in Workshops dropdown');
+assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8') && html.includes('target="_blank"'), 'Join Workshop opens Google Form in new tab');
 
 console.log('\n==========================================');
 if (failures === 0) {
