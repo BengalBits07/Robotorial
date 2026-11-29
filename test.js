@@ -88,6 +88,8 @@ for (let i = 1; i <= 10; i++) {
 }
 assert(html.includes('marquee-wrapper') && html.includes('marquee-track'), 'Includes Infinite Auto-Scrolling Marquee strip');
 assert(html.includes('hero-parallax-img') || html.includes('heroShowcaseImg'), 'Hero showcase image includes parallax float');
+assert(fs.existsSync(path.join(ROOT_DIR, 'assets/hero-workshop.jpg')), 'assets/hero-workshop.jpg exists on disk');
+assert(html.includes('assets/hero-workshop.jpg'), 'Front hero showcase displays assets/hero-workshop.jpg');
 assert(html.includes('hover-lift-card'), 'Workshop and project cards include interactive hover lift');
 
 console.log('\n--- 8. Testing New Dropdowns, Clean Hero & Sections ---');
