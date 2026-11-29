@@ -74,18 +74,21 @@ assert(html.includes('+91 89021 59596'), 'Contains real phone: +91 89021 59596')
 assert(html.includes('Budge Budge') && html.includes('Kolkata'), 'Contains Budge Budge, Kolkata address');
 assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8'), 'Contains live Google Query Form link');
 
-console.log('\n--- 6. Testing Hands-on Hardware Streamlining & bengalbits.com Gallery ---');
+console.log('\n--- 6. Testing Removal of Legacy Gallery & Hardware Streamlining ---');
 assert(!html.includes('Dimensions &amp; Weight') && !html.includes('Dimensions & Weight'), 'Removed "Dimensions & Weight" as requested');
 assert(!html.includes('Enroll in Kit Lab'), 'Removed "Enroll in Kit Lab" as requested');
-assert(html.includes('From Our Gallery') || html.includes('BENGAL BITS &amp; ROBOTORIAL GALLERY'), 'Contains Gallery Section');
-assert(html.includes('img4_vkibzm.jpg'), 'Contains real project photo from bengalbits.com (img4_vkibzm.jpg)');
-assert(html.includes('ws1_a0ifqk.jpg'), 'Contains real workshop gallery photo from bengalbits.com (ws1_a0ifqk.jpg)');
-assert(html.includes('ws2_q8jwhh.jpg'), 'Contains real rover testing photo from bengalbits.com (ws2_q8jwhh.jpg)');
-assert(html.includes('img2_lrkvp6.jpg'), 'Contains real classroom gallery photo from bengalbits.com (img2_lrkvp6.jpg)');
+assert(!html.includes('id="gallery"'), 'Removed legacy gallery section as requested');
 
-console.log('\n--- 7. Testing bb.labs Hero Robot Image ---');
-assert(fs.existsSync(path.join(ROOT_DIR, 'assets/hero-robot.png')), 'assets/hero-robot.png exists');
-assert(html.includes('assets/hero-robot.png'), 'card uses given hero-robot.png');
+console.log('\n--- 7. Testing Real Workshop Image Assets & Infinite Marquee ---');
+for (let i = 1; i <= 10; i++) {
+  const pad = String(i).padStart(2, '0');
+  const filename = `workshop-${pad}.jpg`;
+  assert(fs.existsSync(path.join(ROOT_DIR, 'assets/workshop', filename)), `assets/workshop/${filename} exists`);
+  assert(html.includes(`assets/workshop/${filename}`), `index.html includes ${filename}`);
+}
+assert(html.includes('marquee-wrapper') && html.includes('marquee-track'), 'Includes Infinite Auto-Scrolling Marquee strip');
+assert(html.includes('hero-parallax-img') || html.includes('heroShowcaseImg'), 'Hero showcase image includes parallax float');
+assert(html.includes('hover-lift-card'), 'Workshop and project cards include interactive hover lift');
 
 console.log('\n--- 8. Testing New Dropdowns, Clean Hero & Sections ---');
 assert(!html.includes('floating-hud-badge'), 'Removed bb.labs HUD badge from robot image');

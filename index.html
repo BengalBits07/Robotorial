@@ -237,16 +237,40 @@
 
     <div id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
-      <!-- LEFT COLUMN: Hero Robot Showcase Card (Span 6) -->
+      <!-- LEFT COLUMN: Real Robotics Workshop Hero Showcase Card (Span 6) -->
       <div class="lg:col-span-6 flex flex-col justify-between reveal-on-scroll">
         
-        <div class="showcase-surface flex-1 p-6 sm:p-8 relative border border-[#E5E7EB] shadow-sm rounded-[24px] overflow-hidden flex items-center justify-center min-h-[440px] bg-gradient-to-b from-[#FAFAFA] via-[#F4F4F6] to-[#E9EAED]">
-          <!-- Hero Robot Image Provided by User -->
-          <div class="w-full flex-1 flex items-center justify-center py-4 px-2 relative z-10 mech-float-1">
-            <img src="assets/hero-robot.png?v=3" 
-                 alt="Robotorial Autonomous Mech Robot Prototype" 
-                 class="w-full max-h-[440px] sm:max-h-[480px] object-contain transition-transform duration-500 hover:scale-105 filter drop-shadow-2xl cursor-pointer">
+        <div class="showcase-surface hero-parallax-container hover-lift-card flex-1 p-3 sm:p-4 relative border border-[#E5E7EB] shadow-md rounded-[24px] overflow-hidden flex items-center justify-center min-h-[420px] bg-gradient-to-b from-[#FAFAFA] via-[#F4F4F6] to-[#E9EAED]">
+          
+          <div class="relative w-full h-full min-h-[400px] sm:min-h-[440px] rounded-2xl overflow-hidden bg-gray-900 shadow-inner group">
+            <img id="heroShowcaseImg" 
+                 src="assets/workshop/workshop-03.jpg" 
+                 alt="Bengal Bits &amp; Robotorial - Workshop on Smart Automation, IoT &amp; Robotics" 
+                 class="hero-parallax-img w-full h-full object-cover zoom-img transition-transform duration-500">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
+            
+            <!-- Live Badge & Caption -->
+            <div class="absolute top-4 left-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span>
+              <span class="font-mono text-[10px] text-white font-bold uppercase tracking-wider">
+                LIVE ROBOTICS WORKSHOP
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 z-20 text-white">
+              <span class="font-mono text-[10px] text-brandOrange font-bold uppercase tracking-wider">
+                BUDGE BUDGE INSTITUTE OF TECHNOLOGY • KOLKATA
+              </span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-1 leading-snug">
+                Smart Automation, IoT &amp; Robotics Hands-on Lab
+              </h3>
+              <p class="text-xs text-gray-300 mt-1 line-clamp-2">
+                Empowering college and school students to build autonomous rovers, smart dustbins, and sensor systems.
+              </p>
+            </div>
           </div>
+
         </div>
 
       </div>
@@ -323,6 +347,298 @@
       </div>
 
     </div>
+
+    <!-- ========================================================================
+         INFINITE AUTO-SCROLLING WORKSHOP MARQUEE (Continuous Linear Loop)
+         Seamless photo strip of robotics workshops right below hero section
+         ======================================================================== -->
+    <section class="w-full py-4 -my-2 relative overflow-hidden reveal-on-scroll" aria-label="Bengal Bits Workshop Highlights">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span>
+          <span class="font-mono text-xs font-bold text-gray-500 uppercase tracking-wider">
+            // LIVE ROBOTICS WORKSHOPS &amp; STUDENT MOMENTS
+          </span>
+        </div>
+        <span class="hidden sm:inline-block font-mono text-[11px] text-gray-400">
+          HOVER TO PAUSE • 100+ PARTICIPANTS
+        </span>
+      </div>
+
+      <!-- Marquee Outer Container with Gradient Masks -->
+      <div class="marquee-wrapper relative w-full overflow-hidden rounded-2xl">
+        <!-- Left & Right Gradient Masks -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F4F4F5] to-transparent z-10" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F4F4F5] to-transparent z-10" aria-hidden="true"></div>
+
+        <!-- Marquee Track (Infinite Loop) -->
+        <div class="marquee-track flex gap-4 sm:gap-5 w-max py-2">
+          
+          <!-- SET 1 (10 Authentic Workshop Photos) -->
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-01.jpg" alt="Proud Moment - Every Participant Took Home a Certificate" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                STUDENT ACHIEVEMENT
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Proud Moment • Certificate Distribution
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-02.jpg" alt="Interactive Mentorship - Bengal Bits Coding and Logic" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                HANDS-ON CODING
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Interactive Mentorship • Code &amp; Logic
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-03.jpg" alt="Workshop on Smart Automation, IoT & Robotics - Bengal Bits" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                FLAGSHIP WORKSHOP
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Smart Automation &amp; Robotics Hub
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-04.jpg" alt="Smart Irrigation Circuit Wiring and Sensors" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                EMBEDDED CIRCUITS
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Smart Irrigation Lab • Sensor Wiring
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-05.jpg" alt="Hardware Prototyping - Young Engineers Collaborating" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                PROTOTYPING
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Hardware Prototyping • Young Creators
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-06.jpg" alt="Robotics Summer Camp Cohort Celebration" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SUMMER CAMP
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Robotics Summer Camp • Cohort
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-07.jpg" alt="Maker Kit Distribution - Hardware Build" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                HARDWARE KITS
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Makers Kit Distribution • Hardware Build
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-08.jpg" alt="Microcontroller and Sensor Diagnostics" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SENSOR LAB
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Microcontroller &amp; Sensor Calibration
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-09.jpg" alt="The Mentors Behind Bengal Bits" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                MENTOR TEAM
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                The Mentors Behind Bengal Bits
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer">
+            <img src="assets/workshop/workshop-10.jpg" alt="School Outreach - Curiosity is Contagious" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SCHOOL OUTREACH
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Curiosity is Contagious • School Outreach
+              </p>
+            </div>
+          </div>
+
+          <!-- SET 2 (Duplicate for Seamless Infinite Loop) -->
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-01.jpg" alt="Proud Moment - Every Participant Took Home a Certificate" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                STUDENT ACHIEVEMENT
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Proud Moment • Certificate Distribution
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-02.jpg" alt="Interactive Mentorship - Bengal Bits Coding and Logic" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                HANDS-ON CODING
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Interactive Mentorship • Code &amp; Logic
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-03.jpg" alt="Workshop on Smart Automation, IoT & Robotics - Bengal Bits" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                FLAGSHIP WORKSHOP
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Smart Automation &amp; Robotics Hub
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-04.jpg" alt="Smart Irrigation Circuit Wiring and Sensors" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                EMBEDDED CIRCUITS
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Smart Irrigation Lab • Sensor Wiring
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-05.jpg" alt="Hardware Prototyping - Young Engineers Collaborating" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                PROTOTYPING
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Hardware Prototyping • Young Creators
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-06.jpg" alt="Robotics Summer Camp Cohort Celebration" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SUMMER CAMP
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Robotics Summer Camp • Cohort
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-07.jpg" alt="Maker Kit Distribution - Hardware Build" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                HARDWARE KITS
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Makers Kit Distribution • Hardware Build
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-08.jpg" alt="Microcontroller and Sensor Diagnostics" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SENSOR LAB
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Microcontroller &amp; Sensor Calibration
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-09.jpg" alt="The Mentors Behind Bengal Bits" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                MENTOR TEAM
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                The Mentors Behind Bengal Bits
+              </p>
+            </div>
+          </div>
+
+          <div class="marquee-card hover-lift-card flex-shrink-0 w-64 sm:w-80 h-44 sm:h-52 rounded-2xl overflow-hidden relative bg-gray-900 border border-gray-200/80 shadow-md group cursor-pointer" aria-hidden="true">
+            <img src="assets/workshop/workshop-10.jpg" alt="School Outreach - Curiosity is Contagious" class="w-full h-full object-cover zoom-img" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-brandOrange font-bold bg-black/60 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-xs">
+                SCHOOL OUTREACH
+              </span>
+              <p class="font-display font-bold text-xs sm:text-sm text-white mt-1 drop-shadow-sm truncate">
+                Curiosity is Contagious • School Outreach
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
     <!-- ========================================================================
          2. THE 'ROBOTORIAL' SECTION (CORE HUB FOR ROBOTICS & IOT)
@@ -482,10 +798,10 @@
 
             <!-- BBIT Right Image & Highlights -->
             <div class="lg:col-span-5">
-              <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group">
-                <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1768674124/img2_lrkvp6.jpg" 
+              <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group hover-lift-card">
+                <img src="assets/workshop/workshop-02.jpg" 
                      alt="Budge Budge Institute of Technology (BBIT) Robotics Session - Bengal Bits" 
-                     class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105">
+                     class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105 zoom-img">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
                 <div class="absolute bottom-4 left-4 right-4 text-white">
                   <div class="font-mono text-[10px] text-brandOrange font-bold uppercase mb-0.5">CAMPUS LAB SNAPSHOT</div>
@@ -498,78 +814,6 @@
           </div>
         </div>
       </section>
-
-      <!-- ========================================================================
-           FROM OUR GALLERY (Directly Sourced from bengalbits.com #our-gallery)
-           Real photos of students in workshops, classroom moments, and hardware projects
-           ======================================================================== -->
-      <div id="gallery" class="mt-8 pt-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 pb-2 border-b border-gray-200 reveal-on-scroll">
-          <div>
-            <span class="font-mono text-xs font-bold text-brandOrange uppercase">// BENGAL BITS &amp; ROBOTORIAL GALLERY</span>
-            <h3 class="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-brandDark mt-1">
-              From Our Gallery: Lab &amp; Workshop Moments
-            </h3>
-          </div>
-          <p class="text-xs text-gray-500 font-mono mt-1 sm:mt-0">
-            REAL STUDENTS • REAL HARDWARE • BUDGE BUDGE LABS
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Gallery Item 1: Student Project Picture (Sourced: img4_vkibzm) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-56 shadow-sm reveal-on-scroll">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1768675134/img4_vkibzm.jpg" 
-                 alt="Hardware Project Prototype - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-
-          <!-- Gallery Item 2: Workshop Memories (Sourced: ws1_a0ifqk) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-56 shadow-sm reveal-on-scroll delay-75">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1786513365/ws1_a0ifqk.jpg" 
-                 alt="Workshop Robotics Training - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-
-          <!-- Gallery Item 3: Workshop Rover Testing (Sourced: ws2_q8jwhh) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-56 shadow-sm reveal-on-scroll delay-150">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1786513371/ws2_q8jwhh.jpg" 
-                 alt="Obstacle Car Live Testing - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-
-          <!-- Gallery Item 4: Classroom Moments (Sourced: img2_lrkvp6) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-56 shadow-sm reveal-on-scroll delay-225">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1768674124/img2_lrkvp6.jpg" 
-                 alt="Classroom Robotics Session - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-        </div>
-
-        <!-- Second row of gallery highlights -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-          <!-- Gallery Item 5: Workshop Prototyping Bench (Sourced: ws3_m6a9df) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-48 shadow-sm reveal-on-scroll">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1786513375/ws3_m6a9df.jpg" 
-                 alt="Lab Hardware Bench - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-
-          <!-- Gallery Item 6: Sensor Integration Lab (Sourced: ws4_ltgsh5) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-48 shadow-sm reveal-on-scroll delay-75">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1786513380/ws4_ltgsh5.jpg" 
-                 alt="Sensors and Microcontroller Wiring - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-
-          <!-- Gallery Item 7: Robotics Summer Camp / Exhibition (Sourced: SummerCamp_xr2uww) -->
-          <div class="group relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 h-48 shadow-sm reveal-on-scroll delay-150">
-            <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1780759568/SummerCamp_xr2uww.jpg" 
-                 alt="Robotics Exhibition - Bengal Bits" 
-                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- ========================================================================
@@ -732,10 +976,10 @@
           
           <!-- Outreach Left Image Card -->
           <div class="lg:col-span-5 order-2 lg:order-1">
-            <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group">
-              <img src="https://res.cloudinary.com/dcxadfbih/image/upload/v1780759568/SummerCamp_xr2uww.jpg" 
+            <div class="relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 shadow-md group hover-lift-card">
+              <img src="assets/workshop/workshop-10.jpg" 
                    alt="School Outreach and Robotics Summer Camp - Bengal Bits" 
-                   class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105">
+                   class="w-full h-64 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105 zoom-img">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
                 <div class="font-mono text-[10px] text-brandOrange font-bold uppercase mb-0.5">YOUTH STEM INITIATIVE</div>

@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   initAmbientCanvas();
   initScrollReveal();
+  initHeroParallax();
   initNavbarScroll();
   initNavDropdowns();
   initShowcaseToggle();
@@ -137,10 +138,10 @@ function initAmbientCanvas() {
 }
 
 /* ==========================================================================
-   2. Scroll Reveal Animations (Smooth Staggered Entrance)
+   2. Scroll Reveal Animations (Smooth Staggered Entrance translateY(24px) -> 0)
    ========================================================================== */
 function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  const revealElements = document.querySelectorAll('.reveal-on-scroll, .scroll-reveal');
   if (!revealElements.length) return;
 
   const observer = new IntersectionObserver(
@@ -159,6 +160,36 @@ function initScrollReveal() {
   );
 
   revealElements.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   2b. Scroll-Linked Parallax Float on Hero Showcase Image
+   Subtle hardware-accelerated translation tied to scroll offset
+   ========================================================================== */
+function initHeroParallax() {
+  const heroImg = document.getElementById('heroShowcaseImg') || document.querySelector('.hero-parallax-img');
+  if (!heroImg) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  let ticking = false;
+
+  const onScroll = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const scrolled = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrolled < 950) {
+          const shift = scrolled * 0.055;
+          heroImg.style.transform = `translate3d(0, ${shift}px, 0)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 /* ==========================================================================
