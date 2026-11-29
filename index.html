@@ -1366,6 +1366,55 @@
     <span>Blueprint link copied to clipboard!</span>
   </div>
 
+  <!-- ========================================================================
+       STARTUP ANNOUNCEMENT MODAL (PROMOTIONAL POSTER POPUP)
+       Auto-triggered on first visit via sessionStorage; toggle with SHOW_ANNOUNCEMENT_MODAL
+       ======================================================================== -->
+  <dialog id="announcementModal" closedby="any" aria-labelledby="announcementTitle">
+    <div class="announcement-modal-wrapper">
+      
+      <!-- Poster Card with Close Button & Soft Hover Elevation -->
+      <div class="announcement-poster-card group">
+        
+        <!-- Accessible Heading -->
+        <h2 id="announcementTitle" class="sr-only">
+          Robo-Revolution 2-Hour Live Online Bootcamp Announcement for Class 3 Onwards
+        </h2>
+
+        <!-- Easy-to-tap Circular Close Button -->
+        <button type="button" id="closeAnnouncementBtn" class="announcement-close-btn" aria-label="Close Announcement Modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Promotional Bootcamp Poster Image (No Cropping, 100% Readable) -->
+        <div class="announcement-poster-media">
+          <img id="announcementPosterImg" 
+               src="assets/bootcamp-poster.jpg" 
+               alt="Robo-Revolution 2-Hour Live Online Bootcamp for Class 3 Onwards - Sunday 13th December 11:00 AM to 1:00 PM IST" 
+               class="announcement-poster-img">
+        </div>
+
+        <!-- Prominent High-Contrast Action Bar Directly Beneath Poster -->
+        <div class="announcement-footer">
+          <a href="https://forms.gle/6Ccgp2iqodxVhiXv8" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             id="announcementRegisterBtn" 
+             class="announcement-register-cta">
+            <span>REGISTER NOW</span>
+            <span class="text-xs opacity-90">• LIMITED SEATS</span>
+            <span class="cta-arrow">↗</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </dialog>
+
   <!-- Success Modal for Admission Request -->
   <div id="formSuccessModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-gray-200 text-center">

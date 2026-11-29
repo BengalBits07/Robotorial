@@ -3,7 +3,13 @@
  * Dynamic Animation Engine, Interactive Canvas & Real-Data UI Controller
  */
 
+// Startup Announcement Modal Configuration Flag
+// Toggle this boolean to easily show or hide the promotional poster popup across the site
+const SHOW_ANNOUNCEMENT_MODAL = true;
+const ANNOUNCEMENT_STORAGE_KEY = 'bengal_bits_bootcamp_announcement_seen';
+
 document.addEventListener('DOMContentLoaded', () => {
+  initAnnouncementModal();
   initAmbientCanvas();
   initScrollReveal();
   initHeroParallax();
@@ -16,6 +22,71 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuickActions();
   initContactForm();
 });
+
+/* ==========================================================================
+   0. Startup Announcement Modal (Promotional Poster Popup)
+   Auto-triggers on first page visit via sessionStorage; toggle with SHOW_ANNOUNCEMENT_MODAL
+   ========================================================================== */
+function initAnnouncementModal() {
+  if (!SHOW_ANNOUNCEMENT_MODAL) return;
+
+  const modal = document.getElementById('announcementModal');
+  if (!modal || typeof modal.showModal !== 'function') return;
+
+  // Check sessionStorage so it only appears on first visit and doesn't annoy tab switchers
+  const hasSeenAnnouncement = sessionStorage.getItem(ANNOUNCEMENT_STORAGE_KEY);
+  if (!hasSeenAnnouncement) {
+    // Gentle delay (350ms) to allow the initial DOM and styles to settle smoothly
+    setTimeout(() => {
+      try {
+        modal.showModal();
+        sessionStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, 'true');
+      } catch (err) {
+        console.warn('Could not launch announcement modal:', err);
+      }
+    }, 350);
+  }
+
+  // Circular Close Button (top-right of poster card)
+  const closeBtn = document.getElementById('closeAnnouncementBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      modal.close();
+    });
+  }
+
+  // Register Now Button: links to Workshops form/page and closes the modal on click
+  const registerBtn = document.getElementById('announcementRegisterBtn');
+  if (registerBtn) {
+    registerBtn.addEventListener('click', () => {
+      modal.close();
+    });
+  }
+
+  // Light dismiss fallback for browsers without native closedby="any" support
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    modal.addEventListener('click', (event) => {
+      // When clicking the backdrop, event.target is the dialog itself
+      if (event.target !== modal) return;
+
+      const card = modal.querySelector('.announcement-poster-card');
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        const clickedInside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!clickedInside) {
+          modal.close();
+        }
+      } else {
+        modal.close();
+      }
+    });
+  }
+}
 
 /* ==========================================================================
    1. Dynamic Ambient Background: Interactive Circuit & Geometric Nodes

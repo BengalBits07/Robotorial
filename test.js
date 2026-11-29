@@ -115,6 +115,28 @@ assert(html.includes('nav-dropdown') && html.includes('Budge Budge Institute of 
 assert(html.includes('nav-dropdown') && html.includes('School Outreach &amp; NGOs'), 'Navbar contains School Outreach in Workshops dropdown');
 assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8') && html.includes('target="_blank"'), 'Join Workshop opens Google Form in new tab');
 
+console.log('\n--- 9. Testing Startup Announcement Modal (Promotional Poster Popup) ---');
+const posterPath = path.join(ROOT_DIR, 'assets/bootcamp-poster.jpg');
+assert(fs.existsSync(posterPath), 'assets/bootcamp-poster.jpg exists on disk');
+
+const jsContent = fs.readFileSync(path.join(ROOT_DIR, 'scripts/main.js'), 'utf-8');
+assert(jsContent.includes('const SHOW_ANNOUNCEMENT_MODAL = true;'), 'SHOW_ANNOUNCEMENT_MODAL flag is defined as true');
+assert(jsContent.includes('sessionStorage'), 'Uses sessionStorage for intelligent first-open display logic');
+assert(jsContent.includes('showModal()'), 'Uses native showModal() API');
+
+assert(html.includes('id="announcementModal"'), 'index.html contains <dialog id="announcementModal">');
+assert(html.includes('closedby="any"'), 'Dialog contains closedby="any" for light-dismiss');
+assert(html.includes('assets/bootcamp-poster.jpg'), 'Modal references bootcamp poster image');
+assert(html.includes('id="closeAnnouncementBtn"'), 'Modal contains circular close button');
+assert(html.includes('id="announcementRegisterBtn"'), 'Modal contains prominent Register Now button');
+
+const cssContent = fs.readFileSync(path.join(ROOT_DIR, 'styles/main.css'), 'utf-8');
+assert(cssContent.includes('rgba(15, 23, 42, 0.7)'), 'CSS backdrop uses rgba(15, 23, 42, 0.7)');
+assert(cssContent.includes('backdrop-filter: blur(6px)'), 'CSS backdrop uses backdrop-filter: blur(6px)');
+assert(cssContent.includes('max-height: 75vh'), 'Poster image uses max-height: 75vh');
+assert(cssContent.includes('object-fit: contain'), 'Poster image uses object-fit: contain');
+assert(cssContent.includes('overscroll-behavior: contain'), 'Contains overscroll-behavior: contain on dialog and backdrop');
+
 console.log('\n==========================================');
 if (failures === 0) {
   console.log('🎉 ALL REAL DATA & BRANDING TESTS PASSED!');
