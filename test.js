@@ -59,14 +59,14 @@ const realTeam = [
   { name: 'Pritam Panja', role: 'FINANCE MANAGER' },
   { name: 'Prithwi Biswas', role: 'MANAGEMENT HEAD' },
   { name: 'Samapti Gun', role: 'STUDENT MENTOR' },
-  { name: 'Sachi Riya', role: 'STUDENT MENTOR' },
-  { name: 'Kriti Gupta', role: 'STUDENT MENTOR' }
+  { name: 'Sachi Riya', role: 'STUDENT MENTOR' }
 ];
 
 realTeam.forEach((member) => {
   assert(html.includes(member.name), `Real team member present: ${member.name}`);
   assert(html.includes(member.role), `Role present for ${member.name}: ${member.role}`);
 });
+assert(!html.includes('Kriti Gupta'), 'Kriti Gupta removed from mentors as requested');
 
 console.log('\n--- 5. Testing Real Contact & Organization Data ---');
 assert(html.includes('robotorial.bb@gmail.com'), 'Contains real email: robotorial.bb@gmail.com');
