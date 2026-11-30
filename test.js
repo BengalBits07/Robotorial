@@ -68,11 +68,22 @@ realTeam.forEach((member) => {
 });
 assert(!html.includes('Kriti Gupta'), 'Kriti Gupta removed from mentors as requested');
 
+// Tanya Singh card check
+const tanyaCardMatch = html.match(/<!-- 2\. Tanya Singh[\s\S]*?<!-- 3\. Arup Banerjee/);
+assert(
+  tanyaCardMatch && tanyaCardMatch[0].includes('<span>BENGAL BITS</span>') && !tanyaCardMatch[0].includes('<span>ROBOTORIAL</span>'),
+  'Tanya Singh card footer specifies BENGAL BITS co-founder, not Robotorial'
+);
+
 console.log('\n--- 5. Testing Real Contact & Organization Data ---');
 assert(html.includes('robotorial.bb@gmail.com'), 'Contains real email: robotorial.bb@gmail.com');
 assert(html.includes('+91 89021 59596'), 'Contains real phone: +91 89021 59596');
 assert(html.includes('Budge Budge') && html.includes('Kolkata'), 'Contains Budge Budge, Kolkata address');
 assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8'), 'Contains live Google Query Form link');
+assert(
+  html.includes('https://www.instagram.com/bengalbits.tech?cnvx=cXA5NmQwam4xMnFl'),
+  'Contains exact Instagram profile link: https://www.instagram.com/bengalbits.tech?cnvx=cXA5NmQwam4xMnFl'
+);
 
 console.log('\n--- 6. Testing Removal of Legacy Gallery & Hardware Streamlining ---');
 assert(!html.includes('Dimensions &amp; Weight') && !html.includes('Dimensions & Weight'), 'Removed "Dimensions & Weight" as requested');
