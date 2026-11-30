@@ -84,6 +84,10 @@ assert(
   html.includes('https://www.instagram.com/bengalbits.tech?cnvx=cXA5NmQwam4xMnFl'),
   'Contains exact Instagram profile link: https://www.instagram.com/bengalbits.tech?cnvx=cXA5NmQwam4xMnFl'
 );
+assert(
+  html.includes('https://youtube.com/@bengalbits-bb?si=H2d7xK4dbq1-vbnf'),
+  'Contains exact YouTube channel link: https://youtube.com/@bengalbits-bb?si=H2d7xK4dbq1-vbnf'
+);
 
 console.log('\n--- 6. Testing Removal of Legacy Gallery & Hardware Streamlining ---');
 assert(!html.includes('Dimensions &amp; Weight') && !html.includes('Dimensions & Weight'), 'Removed "Dimensions & Weight" as requested');
