@@ -88,6 +88,10 @@ assert(
   html.includes('https://youtube.com/@bengalbits-bb?si=H2d7xK4dbq1-vbnf'),
   'Contains exact YouTube channel link: https://youtube.com/@bengalbits-bb?si=H2d7xK4dbq1-vbnf'
 );
+assert(
+  html.includes('https://chat.whatsapp.com/BF2fxIBCUO1JOfbTjEHCpW'),
+  'Contains exact WhatsApp link: https://chat.whatsapp.com/BF2fxIBCUO1JOfbTjEHCpW'
+);
 
 console.log('\n--- 6. Testing Removal of Legacy Gallery & Hardware Streamlining ---');
 assert(!html.includes('Dimensions &amp; Weight') && !html.includes('Dimensions & Weight'), 'Removed "Dimensions & Weight" as requested');
