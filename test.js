@@ -133,6 +133,7 @@ assert(html.includes('Classes 3–8'), 'School outreach mentions Classes 3-8');
 
 const outreachSectionMatch = html.match(/<section id="school-outreach"[\s\S]*?<\/section>/);
 assert(outreachSectionMatch && !outreachSectionMatch[0].includes('Robotorial'), 'School outreach contains only Bengal Bits, no Robotorial');
+assert(outreachSectionMatch && outreachSectionMatch[0].includes('object-top'), 'School outreach image uses object-top so all faces remain visible');
 
 assert(html.includes('nav-dropdown') && html.includes('Budge Budge Institute of Technology'), 'Navbar contains BBIT in Robotorial Club dropdown');
 assert(html.includes('nav-dropdown') && html.includes('School Outreach &amp; NGOs'), 'Navbar contains School Outreach in Workshops dropdown');
