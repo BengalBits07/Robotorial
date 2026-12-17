@@ -140,8 +140,8 @@ assert(html.includes('nav-dropdown') && html.includes('School Outreach &amp; NGO
 assert(html.includes('https://forms.gle/6Ccgp2iqodxVhiXv8') && html.includes('target="_blank"'), 'Join Workshop opens Google Form in new tab');
 
 console.log('\n--- 9. Testing Startup Announcement Modal (Promotional Poster Popup) ---');
-const posterPath = path.join(ROOT_DIR, 'assets/bootcamp-poster.jpg');
-assert(fs.existsSync(posterPath), 'assets/bootcamp-poster.jpg exists on disk');
+const posterPath = path.join(ROOT_DIR, 'assets/winter-workshop-poster.jpg');
+assert(fs.existsSync(posterPath), 'assets/winter-workshop-poster.jpg exists on disk');
 
 const jsContent = fs.readFileSync(path.join(ROOT_DIR, 'scripts/main.js'), 'utf-8');
 assert(jsContent.includes('const SHOW_ANNOUNCEMENT_MODAL = true;'), 'SHOW_ANNOUNCEMENT_MODAL flag is defined as true');
@@ -150,7 +150,7 @@ assert(jsContent.includes('showModal()'), 'Uses native showModal() API');
 
 assert(html.includes('id="announcementModal"'), 'index.html contains <dialog id="announcementModal">');
 assert(html.includes('closedby="any"'), 'Dialog contains closedby="any" for light-dismiss');
-assert(html.includes('assets/bootcamp-poster.jpg'), 'Modal references bootcamp poster image');
+assert(html.includes('assets/winter-workshop-poster.jpg'), 'Modal references Winter Workshop 2026 poster image');
 assert(html.includes('id="closeAnnouncementBtn"'), 'Modal contains circular close button');
 assert(html.includes('id="announcementRegisterBtn"'), 'Modal contains prominent Register Now button');
 

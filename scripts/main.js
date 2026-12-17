@@ -6,7 +6,7 @@
 // Startup Announcement Modal Configuration Flag
 // Toggle this boolean to easily show or hide the promotional poster popup across the site
 const SHOW_ANNOUNCEMENT_MODAL = true;
-const ANNOUNCEMENT_STORAGE_KEY = 'bengal_bits_bootcamp_announcement_seen';
+const ANNOUNCEMENT_STORAGE_KEY = 'bengal_bits_winter_workshop_2026_seen';
 
 document.addEventListener('DOMContentLoaded', () => {
   initAnnouncementModal();
